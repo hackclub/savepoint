@@ -38,7 +38,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 2.2"
 gem "ruby-vips", "~> 2.3", require: false
 # Screenshots live in Cloudflare R2 in production (see config/storage.yml), through its S3 API.
-gem "aws-sdk-s3", "~> 1.233", require: false
+gem "aws-sdk-s3", "~> 1.246", require: false
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

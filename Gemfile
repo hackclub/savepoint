@@ -36,7 +36,7 @@ gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 2.2"
-gem "ruby-vips", "~> 2.3"
+gem "ruby-vips", "~> 2.3", require: false
 # Screenshots live in Cloudflare R2 in production (see config/storage.yml), through its S3 API.
 gem "aws-sdk-s3", "~> 1.233", require: false
 group :development, :test do

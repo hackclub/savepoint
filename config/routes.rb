@@ -59,6 +59,8 @@ Rails.application.routes.draw do
     root "home#show"
     resources :nudges, only: :index
     # Stats and Numbers are sections of the admin home now (D-073), so their old URLs go to the section.
+    # Aggregates for the external stats page (queues, daily active people, approved projects per day): JSON only.
+    get "stats.json", to: "stats#show", as: :stats_json, defaults: { format: :json }, format: false
     get "stats", to: redirect("/admin#growth", status: 301)
     get "metrics", to: redirect("/admin#history", status: 301)
     # The home's heavy sections, each in a lazy Turbo Frame so the first paint doesn't wait for them.

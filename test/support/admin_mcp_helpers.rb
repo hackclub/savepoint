@@ -19,7 +19,9 @@ module AdminMcpHelpers
   def mcp_post(token, method, params = {}, id: 1)
     headers = { "Content-Type" => "application/json", "Accept" => "application/json, text/event-stream" }
     headers["Authorization"] = "Bearer #{token}" if token
-    post admin_mcp_path, params: { jsonrpc: "2.0", id:, method:, params: }.to_json, headers:
+    body = { jsonrpc: "2.0", id:, method:, params: }
+    body.delete(:id) if id.nil? # a notification has no id; newer mcp rejects a null one
+    post admin_mcp_path, params: body.to_json, headers:
   end
 
   # Calls a tool and returns what it answered: the JSON it sent, or its text when it's an error.
